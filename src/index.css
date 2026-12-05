@@ -1,0 +1,325 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #05070d;
+    color: #f1f5f9;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* PS5-inspired ambient backdrop with subtle architectural grid & warm gold accents */
+.cf-ambient-bg {
+  background-color: #06070d;
+  background-image:
+    linear-gradient(to right, rgba(148, 35, 50, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 35, 50, 0.08) 1px, transparent 1px),
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(30, 64, 175, 0.22), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 50% 100%, rgba(127, 29, 29, 0.22), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 85% 15%, rgba(217, 179, 108, 0.09), transparent 60%);
+  background-size: 46px 46px, 46px 46px, 100% 100%, 100% 100%, 100% 100%;
+  transition: background-color 450ms ease;
+}
+
+/* Unlockable Achievement Theme Palettes */
+:root[data-theme="red_sea"] .cf-ambient-bg {
+  background-color: #170306;
+  background-image:
+    radial-gradient(ellipse 85% 55% at 50% 0%, rgba(185, 28, 28, 0.34), transparent 68%),
+    radial-gradient(ellipse 90% 55% at 50% 100%, rgba(127, 29, 29, 0.52), transparent 70%);
+  background-size: 100% 100%, 100% 100%;
+}
+
+:root[data-theme="pink_petals"] .cf-ambient-bg {
+  background-color: #210716;
+  background-image:
+    radial-gradient(ellipse 85% 55% at 15% 10%, rgba(236, 72, 153, 0.32), transparent 65%),
+    radial-gradient(ellipse 80% 55% at 85% 90%, rgba(190, 24, 93, 0.36), transparent 65%);
+  background-size: 100% 100%, 100% 100%;
+}
+
+:root[data-theme="green_leaves"] .cf-ambient-bg {
+  background-color: #041910;
+  background-image:
+    radial-gradient(ellipse 85% 55% at 20% 5%, rgba(16, 185, 129, 0.28), transparent 65%),
+    radial-gradient(ellipse 80% 55% at 80% 95%, rgba(5, 150, 105, 0.32), transparent 65%);
+  background-size: 100% 100%, 100% 100%;
+}
+
+:root[data-theme="golden"] .cf-ambient-bg {
+  background-color: #161003;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(245, 158, 11, 0.32), transparent 65%),
+    radial-gradient(ellipse 75% 45% at 50% 100%, rgba(180, 83, 9, 0.28), transparent 70%);
+  background-size: 100% 100%, 100% 100%;
+}
+
+:root[data-theme="golden"] .cf-surface {
+  border-color: rgba(245, 158, 11, 0.32);
+}
+
+:root[data-theme="flying_doves"] .cf-ambient-bg {
+  background-color: #07142b;
+  background-image:
+    radial-gradient(ellipse 85% 55% at 50% 0%, rgba(56, 189, 248, 0.28), transparent 65%),
+    radial-gradient(ellipse 80% 55% at 50% 100%, rgba(29, 78, 216, 0.30), transparent 70%);
+  background-size: 100% 100%, 100% 100%;
+}
+
+:root[data-theme="scepter_sea"] .cf-ambient-bg {
+  background-color: #041522;
+  background-image:
+    radial-gradient(ellipse 40% 80% at 50% 50%, rgba(245, 158, 11, 0.14), transparent 70%),
+    radial-gradient(ellipse 50% 90% at 0% 50%, rgba(14, 116, 144, 0.36), transparent 65%),
+    radial-gradient(ellipse 50% 90% at 100% 50%, rgba(14, 116, 144, 0.36), transparent 65%);
+  background-size: 100% 100%, 100% 100%, 100% 100%;
+}
+
+:root[data-theme="tech_red"] .cf-ambient-bg {
+  background-color: #0e0204;
+  background-image:
+    linear-gradient(to right, rgba(239, 68, 68, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(239, 68, 68, 0.14) 1px, transparent 1px),
+    radial-gradient(ellipse 80% 55% at 50% 15%, rgba(220, 38, 38, 0.28), transparent 65%);
+  background-size: 38px 38px, 38px 38px, 100% 100%;
+}
+
+:root[data-theme="tech_red"] .cf-surface {
+  border-color: rgba(239, 68, 68, 0.30);
+}
+
+:root[data-theme="hand_of_god"] .cf-ambient-bg {
+  background-color: #090b1a;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(253, 224, 71, 0.24), transparent 65%),
+    radial-gradient(ellipse 80% 55% at 50% 85%, rgba(67, 56, 202, 0.30), transparent 70%);
+  background-size: 100% 100%, 100% 100%;
+}
+
+.cf-surface {
+  background: rgba(16, 19, 32, 0.80);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.cf-surface-elevated {
+  background: rgba(14, 17, 29, 0.94);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.cf-gold-active {
+  border-color: rgba(217, 179, 108, 0.85) !important;
+  box-shadow: 0 0 0 1px rgba(217, 179, 108, 0.25);
+}
+
+.cf-ps-focus {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.cf-ps-focus:hover,
+.cf-ps-focus:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(96, 165, 250, 0.55);
+  box-shadow: 0 12px 32px -12px rgba(37, 99, 235, 0.35);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes cfFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.cf-fade-in {
+  animation: cfFadeIn 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes ps4BootLogo {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+    filter: blur(8px);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+  85% {
+    opacity: 1;
+    transform: scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ps4-boot-animate {
+  animation: ps4BootLogo 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Theme Animation Keyframes */
+@keyframes cfFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 36px), 112vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+@keyframes cfFloatUp {
+  0% {
+    transform: translate3d(0, 15vh, 0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, -18px), -105vh, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes cfWave {
+  0%, 100% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(-3%) translateY(8px);
+  }
+}
+
+@keyframes cfFlyDove {
+  0% {
+    transform: translate3d(-15vw, 12vh, 0) scale(0.85);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(118vw, -22vh, 0) scale(1.08);
+    opacity: 0;
+  }
+}
+
+@keyframes cfTechScan {
+  0% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+@keyframes cfBeamPulse {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scale(1.03);
+  }
+}
+
+.cf-anim-fall {
+  animation: cfFall var(--dur, 11s) linear var(--delay, 0s) infinite;
+}
+
+.cf-anim-float-up {
+  animation: cfFloatUp var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.cf-anim-wave {
+  animation: cfWave 7s ease-in-out infinite;
+}
+
+.cf-anim-dove {
+  animation: cfFlyDove var(--dur, 14s) linear var(--delay, 0s) infinite;
+}
+
+.cf-anim-scan {
+  animation: cfTechScan 5s linear infinite;
+}
+
+.cf-anim-beam {
+  animation: cfBeamPulse 6s ease-in-out infinite;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(5, 7, 13, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(96, 165, 250, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-ps-focus,
+  .cf-fade-in,
+  .ps4-boot-animate,
+  .cf-anim-fall,
+  .cf-anim-float-up,
+  .cf-anim-wave,
+  .cf-anim-dove,
+  .cf-anim-scan,
+  .cf-anim-beam {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

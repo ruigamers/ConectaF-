@@ -1,0 +1,6 @@
+{
+  "name": "ConectaFé",
+  "description": "Rede social cristã completa para devocionais, testemunhos, vídeos, canais, chamadas com gravação, estudo bíblico e e-books.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
