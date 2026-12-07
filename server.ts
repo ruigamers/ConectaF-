@@ -4,6 +4,7 @@ import path from 'node:path';
 import express from 'express';
 import { createServer as createViteServer } from 'vite';
 import { initSchema } from './server/db';
+import { testPostgresConnection } from './server/postgres';
 import { initRealtimeServer, sendToUser } from './server/realtime';
 import { buildApiRouter, startNotificationScheduler, unlockUserAchievement } from './server/routes';
 
