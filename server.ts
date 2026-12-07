@@ -9,6 +9,8 @@ import { initRealtimeServer, sendToUser } from './server/realtime';
 import { buildApiRouter, startNotificationScheduler, unlockUserAchievement } from './server/routes';
 
 async function startServer() {
+  await testPostgresConnection();
+
   initSchema();
 
   const app = express();
